@@ -40,7 +40,7 @@ const CONFIG = {
   valorTarjeta: "A confirmar",
 
   // Código de vestimenta: título y párrafos (los saltos de línea \n se respetan)
-  vestimentaTitulo: "Un pedido",
+  
   vestimentaTexto: [
     "Queremos que vengan siendo ustedes mismos.",
     "Que esta noche sea una celebración auténtica.\nElegí ese look que te represente.\nDisfrutá de nuestro momento a tu manera."

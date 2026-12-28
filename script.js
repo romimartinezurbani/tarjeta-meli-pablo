@@ -213,10 +213,12 @@
     }
   });
   const r = C.redes;
-  $("#redes").innerHTML = (r.instagramBoda ? `<a class="btn" href="${r.instagramBoda}" target="_blank" rel="noopener">Instagram de la boda</a>` : "") +
-    `<a class="btn ghost" href="${r.instagramMeli}" target="_blank" rel="noopener">${C.novia}</a>
-    <a class="btn ghost" href="${r.instagramPablo}" target="_blank" rel="noopener">${C.novio}</a>` +
-    (r.album ? `<a class="btn" href="${r.album}" target="_blank" rel="noopener">Subí tus fotos</a>` : "");
+  const lnk = (href, txt, cls = "") => `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+  const principal = (r.instagramBoda ? lnk(r.instagramBoda, "Instagram de la boda") : "") + (r.album ? lnk(r.album, "Subí tus fotos", "ghost") : "");
+  const personales = (r.instagramMeli ? lnk(r.instagramMeli, C.novia, "ghost") : "") + (r.instagramPablo ? lnk(r.instagramPablo, C.novio, "ghost") : "");
+  $("#redes").innerHTML =
+    (principal ? `<div class="btn-row">${principal}</div>` : "") +
+    (personales ? `<p class="redes-sub">${principal ? "Y también a cada uno" : "Seguilos"}</p><div class="btn-row">${personales}</div>` : "");
 
   /* ======== contador con "roll" ======== */
   function setNum(el, v) { if (el.textContent !== String(v)) { el.textContent = v; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } }

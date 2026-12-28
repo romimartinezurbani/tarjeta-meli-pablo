@@ -141,6 +141,9 @@ body:not(.locked) .cue{animation:fade 1s 4.8s forwards}
 
 /* ---------- BOTONES / FORM ---------- */
 .btn-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.4rem}
+.redes-stack{display:flex;flex-direction:column;align-items:center;margin-top:1.4rem}
+.redes-stack .btn-row{margin-top:0}
+.redes-sub{margin:1.6rem 0 .9rem;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--sage)}
 .btn{display:inline-block;border:1px solid var(--sage-d);cursor:pointer;font:inherit;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;text-decoration:none;
   background:var(--sage-d);color:#fff;padding:.85rem 1.7rem;border-radius:99px;transition:.3s}
 .btn:hover{background:#2e4338;border-color:#2e4338;transform:translateY(-2px)}
