@@ -5,8 +5,7 @@ const CONFIG = {
   novia: "Meli",
   novio: "Pablo",
 
-  frase: " El amor nunca deja de ser ",
-  frase: "1 Corintios 13:8",
+  frase: "Después de tanto camino juntos, queremos compartir con vos el comienzo de nuestra historia como esposos.",
 
   // Fotos (copialas en /img con estos nombres, o cambialos). Si falta alguna se ve un recuadro.
   portada: "img/portada.jpg",
@@ -54,6 +53,7 @@ const CONFIG = {
 
   hashtag: "#MeliyPablo",
   redes: {
+    instagramBoda: "https://www.instagram.com/bodameliypablo",
     instagramMeli: "https://www.instagram.com/meli_mfernandez/",
     instagramPablo: "https://www.instagram.com/pablo_boffadossi/",
     album: "" // link a álbum compartido (Google Fotos/Drive). "" para ocultar

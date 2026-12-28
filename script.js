@@ -113,7 +113,7 @@
     d.style.setProperty("--r", [-2.5, 2, -1.5, 2.5, -2][i % 5] + "deg"); d.style.setProperty("--d", i * 0.1 + "s");
     d.innerHTML = `<div class="ph">${i % 2 ? C.novio : C.novia} ♡</div>`; gal.appendChild(d);
     const im = new Image(); im.alt = `Foto de ${C.novia} y ${C.novio}`;
-    im.onload = () => { const ph = d.querySelector(".ph"); ph.replaceChildren(im); ph.onclick = () => { lb.querySelector("img").src = src; lb.classList.add("show"); }; };
+    im.onload = () => { setTimeout(watchPols, 0); const ph = d.querySelector(".ph"); ph.replaceChildren(im); ph.onclick = () => { lb.querySelector("img").src = src; lb.classList.add("show"); }; };
     im.src = src;
   });
   $("#timeline").innerHTML = (C.historia || []).map((h) => `<div class="tl reveal"><small>${h.cuando}</small><h4>${h.titulo}</h4><p>${h.texto}</p></div>`).join("");
@@ -213,7 +213,8 @@
     }
   });
   const r = C.redes;
-  $("#redes").innerHTML = `<a class="btn ghost" href="${r.instagramMeli}" target="_blank" rel="noopener">${C.novia}</a>
+  $("#redes").innerHTML = (r.instagramBoda ? `<a class="btn" href="${r.instagramBoda}" target="_blank" rel="noopener">Instagram de la boda</a>` : "") +
+    `<a class="btn ghost" href="${r.instagramMeli}" target="_blank" rel="noopener">${C.novia}</a>
     <a class="btn ghost" href="${r.instagramPablo}" target="_blank" rel="noopener">${C.novio}</a>` +
     (r.album ? `<a class="btn" href="${r.album}" target="_blank" rel="noopener">Subí tus fotos</a>` : "");
 
@@ -244,12 +245,20 @@
 
   /* ======== loop de scroll ======== */
   const arch = $("#arch");
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pols = [];
+  const watchPols = () => $$(".pol img").forEach((im) => { if (!pols.includes(im)) pols.push(im); });
   function update() {
     const vh = innerHeight;
     scrub.forEach((s) => {
       const rc = s.getBoundingClientRect(); const a = vh * 0.96, b = vh * 0.55;
       const p = clamp((a - rc.top) / (a - b));
       if (s._p !== p) { s._p = p; setP(s, p); s.classList.toggle("done", p >= 1); }
+    });
+    if (!REDUCE) pols.forEach((im) => {
+      const rc = im.getBoundingClientRect();
+      const k = clamp((rc.top + rc.height / 2 - vh / 2) / vh, -1, 1);
+      im.style.setProperty("--py", (k * -6).toFixed(2) + "%");
     });
     const ar = arch.getBoundingClientRect();
     arch.style.setProperty("--q", (1 - clamp((vh * 0.95 - ar.top) / (vh * 0.65))).toFixed(3));
